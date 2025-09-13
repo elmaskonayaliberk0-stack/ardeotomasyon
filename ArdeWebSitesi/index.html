@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arde Enerji & Otomasyon | Enerji Çözümleri</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="https://iili.io/KTkXW4n.md.png">
+    <style>
+        /* Genel Stil */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #41C0F0;
+        }
+        
+        /*.logo-text span {
+            color: #ff7f00;
+        }*/
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #41C0F0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            margin-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #ff7f00;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        /*.btn:hover {
+            background-color: #e67200;
+        }*/
+        
+        /* Hizmetler */
+        .services {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: #41C0F0;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: #41C0F0;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        /* Projeler */
+        .projects {
+            padding: 80px 0;
+            background-color: #f5f5f5;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-info h3 {
+            margin-bottom: 10px;
+            color: #41C0F0;
+        }
+        
+        /* Hakkımızda */
+        .about {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-content h3 {
+            color: #41C0F0;
+            margin-bottom: 20px;
+        }
+        
+        .about-content p {
+            margin-bottom: 15px;
+        }
+        
+        .about-features {
+            margin-top: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        /*.feature-icon {
+            color: #ff7f00;
+            font-size: 24px;
+            margin-right: 15px;
+            margin-top: 5px;
+        }*/
+        
+        .feature-content h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        /* İletişim */
+        .contact {
+            padding: 80px 0;
+            background-color: #f5f5f5;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            color: #41C0F0;
+            margin-bottom: 20px;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            margin-right: 10px;
+            color: #41C0F0;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #41C0F0;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        /*.social-links a:hover {
+            background-color: #ff7f00;
+        }*/
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #fff;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        /*.footer-col h4 {
+            color: #ff7f00;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }*/
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        /*.footer-col ul li a:hover {
+            color: #ff7f00;
+        }*/
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #ccc;
+        }
+        
+        /* Responsive Tasarım */
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            nav ul li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .logo-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-container">
+                <img src="https://tinypic.host/images/2025/09/12/fa7e2bea-abfa-41d8-afb0-526a4f1b67ef-removebg-preview.png" alt="" class="logo">
+                <div class="logo-text">Arde <span>Enerji & Otomasyon</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#services">Hizmetler</a></li>
+                    <li><a href="#projects">Projeler</a></li>
+                    <li><a href="#about">Hakkımızda</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Enerji ve Otomasyon Çözümlerinde Lider</h1>
+            <p>Enerji verimliliği, otomasyon sistemleri ve endüstriyel çözümlerde uzmanlaşmış bir firmayız. Sürdürülebilir gelecek için yenilikçi teknolojiler sunuyoruz.</p>
+            <a href="#contact" class="btn">Teklif Alın</a>
+        </div>
+    </section>
+
+    <!-- Hizmetler -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hizmetlerimiz</h2>
+                <p>Enerji ve otomasyon alanında sunduğumuz kapsamlı hizmetler</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Enerji Verimliliği</h3>
+                    <p>Endüstriyel tesislerde enerji verimliliği analizleri, danışmanlık ve optimizasyon çözümleri sunuyoruz.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Endüstriyel Otomasyon</h3>
+                    <p>Üretim hatları ve prosesler için yenilikçi otomasyon sistemleri tasarlıyor ve kuruyoruz.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <h3>Yenilenebilir Enerji</h3>
+                    <p>Güneş enerjisi sistemleri, rüzgar enerjisi çözümleri ve diğer yenilenebilir enerji teknolojileri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projeler -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Projelerimiz</h2>
+                <p>Tamamladığımız öne çıkan enerji ve otomasyon projeleri</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://www.remaksolar.com/uploads/blog/big/gunes-enerjisi-santrali.webp" alt="Güneş Enerjisi Santrali">
+                    </div>
+                    <div class="project-info">
+                        <h3>Güneş Enerjisi Santrali</h3>
+                        <p>5MW kapasiteli endüstriyel güneş enerjisi santrali kurulumu ve otomasyonu</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fabrika Otomasyonu">
+                    </div>
+                    <div class="project-info">
+                        <h3>Fabrika Otomasyon Sistemi</h3>
+                        <p>Tam otomatik üretim hattı ve enerji yönetim sistemi entegrasyonu</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://www.ekoyapidergisi.org/images/2021/1-3_1622713624.jpeg" alt="Akıllı Şebeke">
+                    </div>
+                    <div class="project-info">
+                        <h3>Akıllı Şebeke Projesi</h3>
+                        <p>Enerji dağıtım şebekesi için akıllı ölçüm ve izleme sistemi kurulumu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hakkımızda -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hakkımızda</h2>
+                <p>7 yılı aşkın tecrübemizle enerji ve otomasyon sektöründe lider firma</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-img">
+                    <a href="https://freeimage.host/i/KTelv5P"><img src="https://iili.io/KTelv5P.md.jpg" alt="KTelv5P.md.jpg" border="0"></a>
+                </div>
+                <div class="about-content">
+                    <h3>Arde Enerji & Otomasyon</h3>
+                    <p>Elektrik Taahhüt alanında kaliteli hizmet, güvenilirlik ve zamanında teslimat ilkeleriyle alçak gerilim, orta gerilim, zayıf akım elektrik sistemleri ile birlikte elektrik taahhüt, proje ve danışmanlık hizmetleri sunuyoruz.
+
+                    <p>Misyonumuz</p>
+                    <p>Arma Mühendislik olarak, mühendislik yaklaşımımızı en kaliteli uygulama hizmetleri ile birleştirerek, müşterilerimize güvenilir, verimli ve yenilikçi elektrik çözümleri sunmayı taahhüt ediyoruz. Amacımız, projelerimizi zamanında ve üstün kalite standartlarında tamamlayarak, sektörümüzde güvenilir bir ortak olarak tanınmaktır.</p>
+
+                   
+                    
+                    
+                    
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Vizyonumuz</h4>
+                                <p>Uzun vadede, sektördeki uzmanlığımızı ve kaliteli hizmet anlayışımızı daha da geliştirerek, elektrik mühendisliği alanında lider ve öncü bir firma olmayı hedefliyoruz. Teknolojik yeniliklere ve müşteri memnuniyetine odaklanarak, sektörde standartları belirleyen bir şirket olarak tanınmak istiyoruz.</p>
+                                <p>Uzman ekibimiz, enerji yönetimi, otomasyon sistemleri ve endüstriyel çözümler konularında derin bilgi birikimine sahiptir. Amacımız, müşterilerimizin ihtiyaçlarına en uygun, verimli ve ekonomik çözümleri sunmaktır.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Misyonumuz</h4>
+                                <p>Müşterilerimize en yüksek kalitede enerji ve otomasyon hizmeti sunarak onların verimliliğine katkıda bulunmak.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Değerlerimiz</h4>
+                                <p>Kalite, güvenilirlik, yenilikçilik ve müşteri memnuniyeti bizim için en önemli değerlerdir.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>İletişim</h2>
+                <p>Bizimle iletişime geçmek için aşağıdaki formu doldurabilir veya iletişim bilgilerimizi kullanabilirsiniz</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>İletişim Bilgilerimiz</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> Teknopark İstanbul, Sanayi Mah. 1234. Sokak No:5, 34906 Pendik/İstanbul</p>
+                        <p><i class="fas fa-phone"></i> +90 (216) 345 67 89</p>
+                        <p><i class="fas fa-envelope"></i> info@ardeenerji.com</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Adınız Soyadınız" required>
+                        <input type="email" placeholder="E-posta Adresiniz" required>
+                        <input type="text" placeholder="Konu">
+                        <textarea placeholder="Mesajınız" required></textarea>
+                        <button type="submit" class="btn">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Arde Enerji & Otomasyon</h4>
+                    <p>Enerji ve otomasyon alanında yenilikçi çözümler sunarak, endüstrinin geliştirilmesine katkıda bulunuyoruz.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Hızlı Erişim</h4>
+                    <ul>
+                        <li><a href="#home">Ana Sayfa</a></li>
+                        <li><a href="#services">Hizmetler</a></li>
+                        <li><a href="#projects">Projeler</a></li>
+                        <li><a href="#about">Hakkımızda</a></li>
+                        <li><a href="#contact">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Hizmetlerimiz</h4>
+                    <ul>
+                        <li><a href="#">Enerji Verimliliği</a></li>
+                        <li><a href="#">Endüstriyel Otomasyon</a></li>
+                        <li><a href="#">Yenilenebilir Enerji</a></li>
+                        <li><a href="#">Danışmanlık</a></li>
+                        <li><a href="#">Proje Yönetimi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> İstanbul, Türkiye</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +90 (216) 345 67 89</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@ardeenerji.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Arde Enerji & Otomasyon. Tüm Hakları Saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
